@@ -5,6 +5,7 @@ Each day's file has a Claude-written TL;DR plus every headline, grouped by sourc
 
 ## Latest
 <!-- LATEST:START -->
+- [2026-12-09](news/2026/12/2026-12-09.md)
 - [2026-12-08](news/2026/12/2026-12-08.md)
 - [2026-12-07](news/2026/12/2026-12-07.md)
 - [2026-12-06](news/2026/12/2026-12-06.md)
@@ -18,7 +19,6 @@ Each day's file has a Claude-written TL;DR plus every headline, grouped by sourc
 - [2026-11-27](news/2026/11/2026-11-27.md)
 - [2026-11-26](news/2026/11/2026-11-26.md)
 - [2026-11-25](news/2026/11/2026-11-25.md)
-- [2026-11-24](news/2026/11/2026-11-24.md)
 <!-- LATEST:END -->
 
 ## How It Works
