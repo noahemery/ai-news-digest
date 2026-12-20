@@ -28,6 +28,7 @@ jobs:
         run: python scripts/fetch_news.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional; headlines-only without it
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}             # higher rate limit for the GitHub repo search
 
       - name: Commit and push
         run: |

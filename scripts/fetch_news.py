@@ -39,10 +39,71 @@ def entry_time(e):
     return None
 
 
+def github_repos(f, seen):
+    """New, fast-rising repos from the GitHub search API. `{since}` in the query becomes N days ago."""
+    since = (datetime.now(timezone.utc) - timedelta(days=f.get("days", 30))).date().isoformat()
+    headers = {**HEADERS, "Accept": "application/vnd.github+json"}
+    if os.getenv("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    r = requests.get(
+        "https://api.github.com/search/repositories",
+        params={"q": f["query"].format(since=since), "sort": "stars", "order": "desc", "per_page": 50},
+        headers=headers, timeout=20,
+    )
+    r.raise_for_status()
+    out = []
+    for repo in r.json().get("items", []):
+        if repo["html_url"] in seen:
+            continue
+        lang = f" · {repo['language']}" if repo.get("language") else ""
+        out.append({
+            "title": f"{repo['full_name']} ({repo['stargazers_count']:,}★{lang})",
+            "link": repo["html_url"],
+            "summary": clean(repo.get("description") or ""),
+        })
+    return out
+
+
+def hf_models(f, seen):
+    """Trending models on the Hugging Face Hub."""
+    r = requests.get(
+        "https://huggingface.co/api/models",
+        params={"sort": "trendingScore", "direction": -1, "limit": 30},
+        headers=HEADERS, timeout=20,
+    )
+    r.raise_for_status()
+    out = []
+    for m in r.json():
+        link = f"https://huggingface.co/{m['id']}"
+        if link in seen:
+            continue
+        tag = m.get("pipeline_tag") or "model"
+        out.append({
+            "title": f"{m['id']} ({tag}, {m.get('likes', 0):,} likes)",
+            "link": link,
+            "summary": "",
+        })
+    return out
+
+
+SPECIAL = {"github": github_repos, "hf_models": hf_models}
+
+
 def fetch_all(config, seen, cutoff):
     items, errors = [], []
+    now_iso = datetime.now(timezone.utc).isoformat()
     for cat in config["categories"]:
         for f in cat["feeds"]:
+            if f.get("type") in SPECIAL:
+                try:
+                    found = SPECIAL[f["type"]](f, seen)
+                except Exception as ex:
+                    errors.append(f"{f['name']}: {ex}")
+                    continue
+                taken = {it["link"] for it in items}
+                for it in [x for x in found if x["link"] not in taken][: f.get("max", 8)]:
+                    items.append({"category": cat["name"], "source": f["name"], "time": now_iso, **it})
+                continue
             try:
                 r = requests.get(f["url"], headers=HEADERS, timeout=20)
                 r.raise_for_status()
@@ -85,6 +146,9 @@ def summarize(items):
             "You write a daily AI news briefing for an AI student and engineering intern who wants to "
             "know what's new, what changed, and what matters. Using ONLY the items below:\n\n"
             "## TL;DR\n3 to 5 bullets on the most important developments today.\n\n"
+            "## Repos & Models Worth Trying\nThe 3 to 6 most useful new GitHub repos or Hugging Face models, "
+            "favoring things he could run or build with: local LLMs (Ollama, llama.cpp, MLX), inference "
+            "speedups, agents, RAG, and dev tools. Say in a few words why each one matters.\n\n"
             "## Releases & Products\n## Research\n## Industry & Policy\n## Tools & Open Source\n"
             "Under each heading, one-sentence bullets that end with a markdown link to the source. "
             "Merge duplicate stories, skip fluff and listicles, omit empty sections, never invent facts.\n\n"

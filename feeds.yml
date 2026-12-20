@@ -18,9 +18,19 @@ categories:
   - name: Builders & Community
     feeds:
       - { name: Simon Willison, url: "https://simonwillison.net/atom/everything/", max: 6 }
-      - { name: Hacker News (LLM, 100+ pts), url: "https://hnrss.org/newest?q=LLM&points=100", max: 8 }
-      - { name: Hacker News (AI, 150+ pts), url: "https://hnrss.org/newest?q=AI&points=150", max: 8 }
+      - { name: "Hacker News (LLM, 100+ pts)", url: "https://hnrss.org/newest?q=LLM&points=100", max: 8 }
+      - { name: "Hacker News (AI, 150+ pts)", url: "https://hnrss.org/newest?q=AI&points=150", max: 8 }
+      - { name: "Show HN (AI/LLM, 50+ pts)", url: "https://hnrss.org/show?q=AI+OR+LLM&points=50", max: 6 }
       - { name: r/LocalLLaMA, url: "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=day", max: 6 }
+
+  # GitHub repos skip anything already shown in the last 21 days, so each day only lists newcomers.
+  # `{since}` = today minus `days`. Query syntax: https://docs.github.com/search-github/searching-on-github/searching-for-repositories
+  - name: New Repos & Models
+    feeds:
+      - { name: "GitHub: new LLM repos", type: github, query: "llm created:>{since} stars:>50", days: 30, max: 6 }
+      - { name: "GitHub: local inference", type: github, query: "ollama OR llama.cpp OR mlx OR gguf created:>{since} stars:>30", days: 30, max: 5 }
+      - { name: "GitHub: agents & MCP", type: github, query: "agent OR mcp created:>{since} stars:>100", days: 30, max: 5 }
+      - { name: "Hugging Face: trending models", type: hf_models, max: 6 }
 
   - name: Research
     feeds:
