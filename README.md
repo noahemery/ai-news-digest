@@ -1,7 +1,7 @@
 # AI News Digest
 
 A daily briefing on what's new in AI, committed here every morning by a GitHub Action.
-Each day's file has a Claude-written TL;DR plus every headline, grouped by source type.
+Each day's file lists the new headlines with links, grouped by source type.
 
 ## Latest
 <!-- LATEST:START -->
