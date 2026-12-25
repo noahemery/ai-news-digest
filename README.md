@@ -5,6 +5,7 @@ Each day's file lists the new headlines with links, grouped by source type.
 
 ## Latest
 <!-- LATEST:START -->
+- [2026-12-25](news/2026/12/2026-12-25.md)
 - [2026-12-24](news/2026/12/2026-12-24.md)
 - [2026-12-23](news/2026/12/2026-12-23.md)
 - [2026-12-22](news/2026/12/2026-12-22.md)
@@ -18,7 +19,6 @@ Each day's file lists the new headlines with links, grouped by source type.
 - [2026-12-16-1517](news/2026/12/2026-12-16-1517.md)
 - [2026-12-15](news/2026/12/2026-12-15.md)
 - [2026-12-13](news/2026/12/2026-12-13.md)
-- [2026-12-12](news/2026/12/2026-12-12.md)
 <!-- LATEST:END -->
 
 ## How It Works
